@@ -1065,7 +1065,14 @@ elif page == "Patient Assessment":
         submitted = st.form_submit_button("Analyze Heart Health", type="primary")
 
     if submitted:
-        # Exact training schema: 15 columns, in the model's stored order.
+        # Match the training notebook's preprocessing
+        if cholesterol == 0:
+            cholesterol = 245
+
+        if resting_bp == 0:
+            resting_bp = 133
+
+        # Exact training schema: 15 columns, in the model's stored ord
         row = {
             "Age": age,
             "RestingBP": resting_bp,
