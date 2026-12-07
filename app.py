@@ -91,8 +91,8 @@ if dark:
         "surface": "#0C1813",
         "surface2": "#10211A",
         "surface_glass": "rgba(12, 24, 19, 0.88)",
-        "text": "#F1F5F9",
-        "muted": "#94A89E",
+        "text": "#F8FAFC",
+        "muted": "#CBD5E1",
         "border": "#1B3126",
         "border_strong": "rgba(16, 185, 129, 0.35)",
         "accent": "#10B981",
@@ -115,7 +115,7 @@ else:
         "surface2": "#F0FDF4",
         "surface_glass": "#FFFFFF",
         "text": "#0F172A",
-        "muted": "#475569",
+        "muted": "#334155",
         "border": "#DCE5E1",
         "border_strong": "rgba(5, 150, 105, 0.35)",
         "accent": "#059669",
@@ -229,51 +229,64 @@ p, li, [data-testid="stCaptionContainer"] {{
 }}
 
 /* Form & Primary Buttons */
-[data-testid="stMain"] .stButton > button,
-[data-testid="stMain"] .stFormSubmitButton > button {{
+[data-testid="stMain"] .stButton > button[kind="primary"],
+[data-testid="stMain"] .stFormSubmitButton > button,
+[data-testid="stMain"] button[kind="primaryFormSubmit"] {{
   width: 100%;
-  min-height: 46px;
-  border-radius: 11px;
+  min-height: 42px;
+  border-radius: 10px;
   background: linear-gradient(90deg, {C["accent"]} 0%, {C["accent_hover"]} 100%) !important;
   color: #FFFFFF !important;
   border: 1px solid {C["accent"]} !important;
   font-weight: 600 !important;
   box-shadow: 0 4px 14px rgba(16, 185, 129, 0.22);
 }}
-[data-testid="stMain"] .stButton > button:hover,
+[data-testid="stMain"] .stButton > button[kind="primary"] p,
+[data-testid="stMain"] .stButton > button[kind="primary"] span,
+[data-testid="stMain"] .stFormSubmitButton > button p,
+[data-testid="stMain"] .stFormSubmitButton > button span,
+[data-testid="stMain"] button[kind="primaryFormSubmit"] p {{
+  color: #FFFFFF !important;
+}}
+[data-testid="stMain"] .stButton > button[kind="secondary"] {{
+  width: 100%;
+  min-height: 42px;
+  border-radius: 10px;
+  background: var(--surface) !important;
+  color: var(--app-text) !important;
+  border: 1px solid var(--border) !important;
+  font-weight: 600 !important;
+}}
+[data-testid="stMain"] .stButton > button[kind="secondary"] p,
+[data-testid="stMain"] .stButton > button[kind="secondary"] span {{
+  color: var(--app-text) !important;
+}}
+[data-testid="stMain"] .stButton > button[kind="primary"]:hover,
 [data-testid="stMain"] .stFormSubmitButton > button:hover {{
   background: {C["accent_hover"]} !important;
   border-color: {C["accent_hover"]} !important;
   color: #FFFFFF !important;
 }}
 
-/* Theme Toggle Pill in Header */
-.theme-toggle-wrap .stButton > button {{
-  width: auto !important;
-  min-height: 36px !important;
-  padding: 0.35rem 0.85rem !important;
-  border-radius: 999px !important;
-  background: var(--surface) !important;
-  color: var(--app-text) !important;
-  border: 1px solid var(--border) !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
-  box-shadow: {C["shadow"]} !important;
-}}
-.theme-toggle-wrap .stButton > button:hover {{
-  border-color: var(--accent) !important;
-  color: var(--accent-bright) !important;
-}}
-
 /* Inputs, Selects, Forms */
 div[data-baseweb="input"] > div,
 div[data-baseweb="select"] > div,
+div[data-baseweb="select"] > div > div,
+[data-testid="stNumberInput"] > div,
 [data-testid="stNumberInput"] input,
 [data-testid="stTextInput"] input {{
-  background: {C["input"]} !important;
+  background-color: {C["input"]} !important;
   color: {C["text"]} !important;
   border-color: var(--border) !important;
   border-radius: 10px !important;
+}}
+[data-testid="stNumberInput"] button {{
+  background-color: {C["surface2"]} !important;
+  color: {C["text"]} !important;
+  border-color: var(--border) !important;
+}}
+[data-testid="stNumberInput"] button svg {{
+  fill: {C["text"]} !important;
 }}
 input, textarea {{
   color: {C["text"]} !important;
@@ -288,6 +301,15 @@ div[data-baseweb="select"] *,
 [data-baseweb="popover"] {{
   background: {C["surface"]} !important;
   border: 1px solid var(--border) !important;
+}}
+[data-testid="stAlert"] {{
+  background: {C["surface"]} !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  color: {C["text"]} !important;
+}}
+[data-testid="stAlert"] * {{
+  color: {C["text"]} !important;
 }}
 [data-testid="stForm"] {{
   background: var(--surface);
@@ -709,12 +731,27 @@ def render_header(kicker: str, title: str, description: str, show_heart: bool = 
             unsafe_allow_html=True,
         )
     with col_right:
-        st.markdown('<div class="theme-toggle-wrap" style="display:flex;justify-content:flex-end;">', unsafe_allow_html=True)
-        toggle_label = "☀ Light Mode" if dark else "🌙 Dark Mode"
-        if st.button(toggle_label, key="theme_toggle_btn"):
-            st.session_state.ui_theme = "Light" if dark else "Dark"
-            st.rerun()
-        st.markdown('</div>', unsafe_allow_html=True)
+        t1, t2 = st.columns(2)
+        with t1:
+            if st.button(
+                "☀ Light",
+                key="theme_light_btn",
+                type="primary" if not dark else "secondary",
+                use_container_width=True,
+            ):
+                if dark:
+                    st.session_state.ui_theme = "Light"
+                    st.rerun()
+        with t2:
+            if st.button(
+                "🌙 Dark",
+                key="theme_dark_btn",
+                type="primary" if dark else "secondary",
+                use_container_width=True,
+            ):
+                if not dark:
+                    st.session_state.ui_theme = "Dark"
+                    st.rerun()
         if show_heart:
             st.markdown(HEART_HERO_SVG, unsafe_allow_html=True)
 
