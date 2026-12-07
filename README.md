@@ -12,20 +12,6 @@ https://heart-risk-estimator.streamlit.app/
 
 ---
 
-# 📷 Application Preview
-
-## 🏠 Home Page
-
-![Home Page](images/home.png)
-
----
-
-## ❤️ Prediction Result
-
-![Prediction Result](images/predicted.png)
-
----
-
 # 📌 Project Overview
 
 Heart disease is one of the leading causes of death worldwide. Early prediction using machine learning can assist healthcare professionals in identifying high-risk patients and support timely medical intervention.
@@ -126,11 +112,6 @@ Heart-Disease-Prediction/
 │── data/
 │     └── heart.csv
 │
-│── images/
-│     ├── home.png
-│     ├── predicted.png
-│     └── heart.png
-│
 │── models/
 │     ├── heart_disease_model.pkl
 │     └── scaler.pkl
@@ -149,25 +130,25 @@ Heart-Disease-Prediction/
 
 # ⚙️ Installation
 
-Clone the repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/AnshForge/Heart-Disease-Prediction.git
 ```
 
-Move into the project directory
+### Move into the project directory
 
 ```bash
 cd Heart-Disease-Prediction
 ```
 
-Install dependencies
+### Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the application
+### Run the application
 
 ```bash
 streamlit run app.py
@@ -216,7 +197,7 @@ Always consult a qualified healthcare professional regarding any medical concern
 
 Engineering Student | Machine Learning Enthusiast
 
-GitHub:
+GitHub:  
 https://github.com/AnshForge
 
 ---
