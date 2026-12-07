@@ -2,10 +2,8 @@ from pathlib import Path
 import warnings
 
 import joblib
-import numpy as np
 import pandas as pd
 import streamlit as st
-import plotly.express as px
 
 # ---------------------------------------------------------------------
 # App configuration and model loading
@@ -178,8 +176,37 @@ html, body, [data-testid="stAppViewContainer"] {{
   background: var(--sidebar-bg) !important;
   border-right: 1px solid var(--border) !important;
 }}
+[data-testid="stSidebarHeader"] {{
+  padding: 0.9rem 1rem 0.25rem 1rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}}
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stExpandSidebarButton"],
+[data-testid="stExpandSidebarButton"] button,
+[data-testid="collapsedControl"] button,
+[data-testid="stHeader"] button[kind="headerNoPadding"] {{
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  border: 1px solid {C["border"]} !important;
+  background-color: {C["surface"]} !important;
+  color: {C["text"]} !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: {C["shadow"]} !important;
+}}
+[data-testid="stSidebarCollapseButton"] *,
+[data-testid="stExpandSidebarButton"] *,
+[data-testid="collapsedControl"] *,
+[data-testid="stHeader"] button[kind="headerNoPadding"] * {{
+  fill: {C["text"]} !important;
+  color: {C["text"]} !important;
+}}
 [data-testid="stSidebar"] [data-testid="stSidebarContent"] {{
-  padding-top: 1.25rem;
+  padding-top: 0.5rem;
 }}
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] span,
@@ -201,7 +228,7 @@ p, li, [data-testid="stCaptionContainer"] {{
   width: 100%;
   justify-content: flex-start !important;
   text-align: left !important;
-  padding: 0.65rem 0.9rem !important;
+  padding: 0.62rem 0.9rem !important;
   border-radius: 10px !important;
   font-weight: 500 !important;
   font-size: 0.92rem !important;
@@ -211,6 +238,13 @@ p, li, [data-testid="stCaptionContainer"] {{
   box-shadow: none !important;
   transition: all 0.18s ease !important;
   min-height: 42px !important;
+}}
+[data-testid="stSidebar"] .stButton > button > div {{
+  width: 100%;
+  display: flex;
+  justify-content: flex-start !important;
+  align-items: center;
+  gap: 8px;
 }}
 [data-testid="stSidebar"] .stButton > button:hover {{
   background: var(--accent-soft) !important;
@@ -270,15 +304,20 @@ p, li, [data-testid="stCaptionContainer"] {{
 
 /* Inputs, Selects, Forms */
 div[data-baseweb="input"] > div,
+div[data-baseweb="base-input"],
 div[data-baseweb="select"] > div,
 div[data-baseweb="select"] > div > div,
 [data-testid="stNumberInput"] > div,
+[data-testid="stNumberInput"] > div > div,
 [data-testid="stNumberInput"] input,
 [data-testid="stTextInput"] input {{
   background-color: {C["input"]} !important;
   color: {C["text"]} !important;
   border-color: var(--border) !important;
   border-radius: 10px !important;
+}}
+[data-testid="stNumberInput"] > div {{
+  overflow: hidden !important;
 }}
 [data-testid="stNumberInput"] button {{
   background-color: {C["surface2"]} !important;
@@ -298,12 +337,24 @@ div[data-baseweb="select"] *,
   color: {C["text"]} !important;
 }}
 [role="listbox"],
-[data-baseweb="popover"] {{
-  background: {C["surface"]} !important;
-  border: 1px solid var(--border) !important;
+[data-baseweb="popover"],
+[data-baseweb="popover"] > div,
+ul[data-baseweb="menu"],
+[role="option"] {{
+  background-color: {C["surface"]} !important;
+  color: {C["text"]} !important;
 }}
-[data-testid="stAlert"] {{
-  background: {C["surface"]} !important;
+[data-baseweb="popover"] {{
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+}}
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {{
+  background-color: {C["surface2"]} !important;
+}}
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div {{
+  background-color: {C["surface"]} !important;
   border: 1px solid var(--border) !important;
   border-radius: 12px !important;
   color: {C["text"]} !important;
@@ -318,10 +369,19 @@ div[data-baseweb="select"] *,
   border-radius: 16px;
   box-shadow: {C["shadow"]};
 }}
-[data-testid="stExpander"] {{
-  background: var(--surface);
+[data-testid="stExpander"],
+[data-testid="stExpander"] details,
+[data-testid="stExpander"] summary {{
+  background-color: var(--surface) !important;
   border: 1px solid var(--border);
   border-radius: 12px;
+  color: var(--app-text) !important;
+}}
+[data-testid="stExpander"] summary:hover {{
+  background-color: var(--surface-2) !important;
+}}
+[data-testid="stExpander"] summary * {{
+  color: var(--app-text) !important;
 }}
 
 /* Metrics */
@@ -514,19 +574,20 @@ hr {{
   border-collapse: collapse;
   font-size: 0.88rem;
   margin-top: 4px;
+  border: 1px solid var(--border);
 }}
 .cmp-table th {{
   text-align: left;
-  padding: 10px 12px;
-  color: var(--muted);
-  font-weight: 600;
-  border-bottom: 1px solid var(--border);
+  padding: 11px 14px;
+  color: var(--app-text);
+  font-weight: 700;
+  border: 1px solid var(--border);
   background: {C["table_head"]};
 }}
 .cmp-table td {{
-  padding: 11px 12px;
+  padding: 11px 14px;
   color: var(--app-text);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
 }}
 .cmp-table tr.best-row td {{
   background: {C["table_highlight"]};
@@ -657,17 +718,23 @@ with st.sidebar:
         {SVG_BRAND}
       </div>
       <div>
-        <div style="font-size:1.05rem;font-weight:700;line-height:1.2;color:{C['text']};">Heart Disease Prediction</div>
+        <div style="font-size:1.22rem;font-weight:800;line-height:1.18;letter-spacing:-0.02em;color:{C['text']};">Heart Disease Prediction</div>
         <div style="font-size:0.74rem;color:{C['muted']};margin-top:2px;">Machine Learning • Health Analytics</div>
       </div>
     </div>
     """, unsafe_allow_html=True)
 
     st.markdown('<div class="sb-section-lbl">NAVIGATION</div>', unsafe_allow_html=True)
+    NAV_ICONS = {
+        "Overview": ":material/dashboard:",
+        "Patient Assessment": ":material/clinical_notes:",
+        "Model Insights": ":material/analytics:",
+        "About This Project": ":material/info:",
+    }
     for item in NAV_ITEMS:
         is_active = st.session_state.nav_page == item
         if st.button(
-            item,
+            f"{NAV_ICONS[item]}  {item}",
             key=f"nav_{item}",
             type="primary" if is_active else "secondary",
             use_container_width=True,
@@ -771,7 +838,7 @@ if page == "Overview":
     render_header(
         "OVERVIEW / 01",
         "Heart Disease Prediction",
-        "A machine learning web application that predicts the likelihood of heart disease using patient clinical data.",
+        "An intelligent machine learning application for analyzing clinical health indicators and estimating heart disease patterns.",
         show_heart=True,
     )
 
@@ -780,10 +847,10 @@ if page == "Overview":
     # 4 KPI Cards
     k1, k2, k3, k4 = st.columns(4)
     kpis = [
-        (k1, SVG_TROPHY, "89.13%", "Accuracy"),
-        (k2, SVG_PULSE, "91.18%", "Recall"),
+        (k1, SVG_TROPHY, "89.13%", "Model Accuracy"),
+        (k2, SVG_PULSE, "91.18%", "Model Recall"),
         (k3, SVG_CHART, "0.9341", "ROC-AUC"),
-        (k4, SVG_LAYERS, "3", "Models Evaluated"),
+        (k4, SVG_LAYERS, "4", "Models Evaluated"),
     ]
     for col, icon, val, lbl in kpis:
         with col:
@@ -845,74 +912,80 @@ if page == "Overview":
 
     st.markdown("<div style='height:16px;'></div>", unsafe_allow_html=True)
 
-    # Project Workflow + Model Performance Comparison
-    w_left, w_right = st.columns([1.22, 1.0])
-    with w_left:
-        wf_steps = [
-            ("Data Collection", False),
-            ("Data Cleaning", False),
-            ("EDA", False),
-            ("Feature Engineering", False),
-            ("Model Training", False),
-            ("Evaluation", False),
-            ("Model Selection", True),
-            ("Deployment", False),
-        ]
-        wf_html = "".join(
-            f'<div class="wf-step {"active" if active else ""}">'
-            f'<div style="color:{C["accent_bright"] if active else C["muted"]};">{SVG_LAYERS}</div>'
-            f'<div class="wf-step-lbl">{label}</div></div>'
-            for label, active in wf_steps
-        )
-        st.markdown(f"""
-        <div class="dash-card">
-          <div class="dash-card-header">
-            <span style="color:{C['accent_bright']};">{SVG_LAYERS}</span>
-            <h3 class="dash-card-title">Project Workflow</h3>
-          </div>
-          <div class="wf-grid">{wf_html}</div>
-        </div>
-        """, unsafe_allow_html=True)
+    # Project Workflow
+    wf_steps = [
+        ("Data Collection", False),
+        ("Data Cleaning", False),
+        ("EDA", False),
+        ("Feature Engineering", False),
+        ("Model Training", False),
+        ("Evaluation", False),
+        ("Model Selection", False),
+        ("Deployment", False),
+    ]
+    wf_html = "".join(
+        f'<div class="wf-step {"active" if active else ""}">'
+        f'<div style="color:{C["accent_bright"] if active else C["muted"]};">{SVG_LAYERS}</div>'
+        f'<div class="wf-step-lbl">{label}</div></div>'
+        for label, active in wf_steps
+    )
+    st.markdown(f"""
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span style="color:{C['accent_bright']};">{SVG_LAYERS}</span>
+        <h3 class="dash-card-title">Project Workflow</h3>
+      </div>
+      <div class="wf-grid">{wf_html}</div>
+    </div>
+    """, unsafe_allow_html=True)
 
-    with w_right:
-        st.markdown(f"""
-        <div class="dash-card">
-          <div class="dash-card-header">
-            <span style="color:{C['accent_bright']};">{SVG_CHART}</span>
-            <h3 class="dash-card-title">Model Performance Comparison</h3>
-          </div>
-          <table class="cmp-table">
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>Accuracy</th>
-                <th>Recall</th>
-                <th>ROC-AUC</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="best-row">
-                <td>Logistic Regression</td>
-                <td>89.13%</td>
-                <td>91.18%</td>
-                <td>0.9341</td>
-              </tr>
-              <tr>
-                <td>Decision Tree</td>
-                <td>75.00%</td>
-                <td>76.47%</td>
-                <td>0.7482</td>
-              </tr>
-              <tr>
-                <td>Random Forest</td>
-                <td>85.33%</td>
-                <td>85.29%</td>
-                <td>0.9302</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        """, unsafe_allow_html=True)
+    st.markdown("<div style='height:16px;'></div>", unsafe_allow_html=True)
+
+    # Model Performance Comparison (full width for complete visibility)
+    st.markdown(f"""
+    <div class="dash-card" style="overflow-x:auto;">
+      <div class="dash-card-header">
+        <span style="color:{C['accent_bright']};">{SVG_CHART}</span>
+        <h3 class="dash-card-title">Model Performance Comparison</h3>
+      </div>
+      <table class="cmp-table" style="min-width:520px;">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Accuracy</th>
+            <th>Recall</th>
+            <th>ROC-AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="best-row">
+            <td>Logistic Regression</td>
+            <td>89.13%</td>
+            <td>91.18%</td>
+            <td>0.9341</td>
+          </tr>
+          <tr>
+            <td>Decision Tree</td>
+            <td>77.17%</td>
+            <td>82.35%</td>
+            <td>0.8355</td>
+          </tr>
+          <tr>
+            <td>Random Forest</td>
+            <td>85.33%</td>
+            <td>87.25%</td>
+            <td>0.9252</td>
+          </tr>
+          <tr>
+            <td>XGBoost</td>
+            <td>88.04%</td>
+            <td>89.22%</td>
+            <td>0.9262</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """, unsafe_allow_html=True)
 
     # Educational Disclaimer Banner
     st.markdown(f"""
@@ -930,36 +1003,36 @@ elif page == "Patient Assessment":
     render_header(
         "MODEL INFERENCE / 02",
         "Patient Assessment",
-        "Provide the model inputs below. All fields are required to produce a prediction.",
+        "Enter the patient's clinical information to generate a machine learning prediction.",
     )
     st.warning(
         "For educational demonstration only. Do not use this output to diagnose, "
         "rule out, or make treatment decisions about heart disease."
     )
     with st.form("patient_form", clear_on_submit=False):
-        st.markdown("#### Demographic information")
+        st.markdown("#### Demographic Information")
         c1, c2 = st.columns(2)
         with c1:
             age = st.number_input("Age (years)", min_value=18, max_value=120, value=45, step=1)
         with c2:
             sex = st.selectbox("Sex (dataset category)", ["Male", "Female"])
 
-        st.markdown("#### Clinical measurements")
+        st.markdown("#### Clinical Information")
         c1, c2, c3 = st.columns(3)
         with c1:
+            chest_pain = st.selectbox(
+                "Chest pain type", ["ASY", "ATA", "NAP", "TA"],
+                help="ASY: asymptomatic; ATA: atypical angina; NAP: non-anginal pain; TA: typical angina."
+            )
+        with c2:
             resting_bp = st.number_input(
                 "Resting blood pressure (mmHg)", min_value=50, max_value=250,
                 value=120, step=1, help="Resting systolic blood pressure."
             )
-        with c2:
+        with c3:
             cholesterol = st.number_input(
                 "Serum cholesterol (mg/dL)", min_value=0, max_value=700,
                 value=200, step=1
-            )
-        with c3:
-            max_hr = st.number_input(
-                "Maximum heart rate (bpm)", min_value=50, max_value=250,
-                value=150, step=1
             )
 
         c1, c2 = st.columns(2)
@@ -967,29 +1040,29 @@ elif page == "Patient Assessment":
             fasting_bs = st.selectbox(
                 "Fasting blood sugar above 120 mg/dL", ["No", "Yes"]
             )
+        with c2:
             resting_ecg = st.selectbox(
                 "Resting ECG", ["Normal", "ST", "LVH"]
             )
-        with c2:
-            exercise_angina = st.selectbox(
-                "Exercise-induced angina", ["No", "Yes"]
-            )
-            chest_pain = st.selectbox(
-                "Chest pain type", ["ASY", "ATA", "NAP", "TA"],
-                help="ASY: asymptomatic; ATA: atypical angina; NAP: non-anginal pain; TA: typical angina."
-            )
 
-        st.markdown("#### Exercise-related measurement")
+        st.markdown("#### Exercise and Cardiac Information")
         c1, c2 = st.columns(2)
         with c1:
+            max_hr = st.number_input(
+                "Maximum heart rate (bpm)", min_value=50, max_value=250,
+                value=150, step=1
+            )
             oldpeak = st.number_input(
                 "Oldpeak (ST depression)", min_value=-3.0, max_value=10.0,
                 value=0.0, step=0.1, format="%.1f"
             )
         with c2:
+            exercise_angina = st.selectbox(
+                "Exercise-induced angina", ["No", "Yes"]
+            )
             st_slope = st.selectbox("ST slope", ["Up", "Flat", "Down"])
 
-        submitted = st.form_submit_button("Run model assessment", type="primary")
+        submitted = st.form_submit_button("Analyze Heart Health", type="primary")
 
     if submitted:
         # Exact training schema: 15 columns, in the model's stored order.
@@ -1021,63 +1094,109 @@ elif page == "Patient Assessment":
         negative_score = float(probabilities[negative_index])
 
         st.divider()
-        st.markdown("### Model output")
+        st.markdown("### Prediction Results")
+
         if prediction == 1:
-            st.markdown(
-                f'<div class="result-watch"><div class="result-label" '
-                f'style="color:{C["red"]}">Model classified this record as: '
-                f'Class 1</div><div class="result-value" '
-                f'style="color:{C["red"]}">{positive_score:.1%}</div>'
-                f'<p style="color:{C["muted"]};margin:0;">Model score for the heart-disease-positive class</p></div>',
-                unsafe_allow_html=True,
-            )
-            st.error(
-                "The model output is positive. This is not a diagnosis. "
-                "A qualified healthcare professional should assess symptoms "
-                "and clinical findings."
-            )
+            res_class = "result-watch"
+            res_color = C["red"]
+            res_title = "Heart disease pattern detected"
+            res_sub = "Based on the information provided, the model classified this record into the heart-disease class."
+            res_icon = SVG_PULSE
         else:
-            st.markdown(
-                f'<div class="result-good"><div class="result-label" '
-                f'style="color:{C["green"]}">Model classified this record as: '
-                f'Class 0</div><div class="result-value" '
-                f'style="color:{C["green"]}">{negative_score:.1%}</div>'
-                f'<p style="color:{C["muted"]};margin:0;">Model score for the heart-disease-negative class</p></div>',
-                unsafe_allow_html=True,
-            )
-            st.info(
-                "The model output is negative. This does not rule out heart disease "
-                "or replace clinical evaluation."
-            )
+            res_class = "result-good"
+            res_color = C["green"]
+            res_title = "No heart disease pattern detected"
+            res_sub = "Based on the information provided, the model classified this record into the no-heart-disease class."
+            res_icon = SVG_SHIELD
 
-        st.caption(
-            "Important: predict_proba output is shown as the model's class score. "
-            "It has not been established here as a calibrated clinical probability."
+        st.markdown(
+            f'<div class="{res_class}">'
+            f'  <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">'
+            f'    <div style="width:40px;height:40px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid {res_color};display:flex;align-items:center;justify-content:center;color:{res_color};flex-shrink:0;">{res_icon}</div>'
+            f'    <div class="result-label" style="color:{res_color};margin:0;">{res_title}</div>'
+            f'  </div>'
+            f'  <p style="color:{C["text"]};font-size:0.95rem;line-height:1.55;margin:0;">{res_sub}</p>'
+            f'</div>',
+            unsafe_allow_html=True,
         )
-        left, right = st.columns(2)
-        with left:
-            st.metric("Positive-class score", f"{positive_score:.1%}")
-        with right:
-            st.metric("Negative-class score", f"{negative_score:.1%}")
 
-        with st.expander("View submitted input summary"):
-            summary = pd.DataFrame(
-                [
-                    ("Age", f"{age} years"),
-                    ("Sex", sex),
-                    ("Resting blood pressure", f"{resting_bp} mmHg"),
-                    ("Cholesterol", f"{cholesterol} mg/dL"),
-                    ("Fasting blood sugar >120 mg/dL", fasting_bs),
-                    ("Resting ECG", resting_ecg),
-                    ("Maximum heart rate", f"{max_hr} bpm"),
-                    ("Exercise-induced angina", exercise_angina),
-                    ("Oldpeak", f"{oldpeak:.1f}"),
-                    ("Chest pain type", chest_pain),
-                    ("ST slope", st_slope),
-                ],
-                columns=["Input", "Value"],
-            )
-            st.dataframe(summary, use_container_width=True, hide_index=True)
+        st.markdown("<div style='height:14px;'></div>", unsafe_allow_html=True)
+
+        # Model Score Breakdown + Horizontal Comparison Bar
+        pos_pct = positive_score * 100.0
+        neg_pct = negative_score * 100.0
+        st.markdown(f"""
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <span style="color:{C['accent_bright']};">{SVG_CHART}</span>
+            <h3 class="dash-card-title">Model Score Breakdown</h3>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px;">
+            <div style="background:{C['input']};border:1px solid {C['border']};border-radius:12px;padding:14px 16px;">
+              <div style="font-size:0.82rem;color:{C['muted']};font-weight:600;">Heart disease prediction score</div>
+              <div style="font-size:1.65rem;font-weight:800;color:{C['red']};margin-top:4px;">{positive_score:.1%}</div>
+            </div>
+            <div style="background:{C['input']};border:1px solid {C['border']};border-radius:12px;padding:14px 16px;">
+              <div style="font-size:0.82rem;color:{C['muted']};font-weight:600;">No heart disease prediction score</div>
+              <div style="font-size:1.65rem;font-weight:800;color:{C['green']};margin-top:4px;">{negative_score:.1%}</div>
+            </div>
+          </div>
+          <div style="width:100%;height:14px;border-radius:999px;overflow:hidden;display:flex;background:{C['input']};border:1px solid {C['border']};">
+            <div style="width:{pos_pct:.2f}%;background:{C['red']};height:100%;"></div>
+            <div style="width:{neg_pct:.2f}%;background:{C['green']};height:100%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:{C['muted']};margin-top:8px;">
+            <span>Heart disease: {positive_score:.1%}</span>
+            <span>No heart disease: {negative_score:.1%}</span>
+          </div>
+          <p style="font-size:0.84rem;color:{C['muted']};margin:12px 0 0 0;">
+            These percentages represent the model's prediction scores. They are not medically calibrated probabilities.
+          </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        # Medical Disclaimer
+        st.markdown(f"""
+        <div class="disclaimer-bar" style="margin-top:14px;margin-bottom:14px;">
+          <span style="color:{C['accent_bright']};flex-shrink:0;">{SVG_INFO}</span>
+          <span>
+            This is an educational machine-learning prediction, not a medical diagnosis.
+            A negative result does not guarantee that someone is free from heart disease.
+            Consult a qualified healthcare professional for medical evaluation.
+          </span>
+        </div>
+        """, unsafe_allow_html=True)
+
+        # Submitted Patient Information
+        with st.expander("View Patient Information"):
+            col_a, col_b = st.columns(2)
+            with col_a:
+                st.markdown(f"""
+                <table class="cmp-table">
+                  <thead><tr><th colspan="2">Demographic &amp; Exercise Inputs</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Age</strong></td><td>{age} years</td></tr>
+                    <tr><td><strong>Sex</strong></td><td>{sex}</td></tr>
+                    <tr><td><strong>Exercise-induced angina</strong></td><td>{exercise_angina}</td></tr>
+                    <tr><td><strong>ST depression (Oldpeak)</strong></td><td>{oldpeak:.1f}</td></tr>
+                    <tr><td><strong>ST slope</strong></td><td>{st_slope}</td></tr>
+                  </tbody>
+                </table>
+                """, unsafe_allow_html=True)
+            with col_b:
+                st.markdown(f"""
+                <table class="cmp-table">
+                  <thead><tr><th colspan="2">Clinical Measurements</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Resting blood pressure</strong></td><td>{resting_bp} mmHg</td></tr>
+                    <tr><td><strong>Serum cholesterol</strong></td><td>{cholesterol} mg/dL</td></tr>
+                    <tr><td><strong>Fasting blood sugar &gt; 120 mg/dL</strong></td><td>{fasting_bs}</td></tr>
+                    <tr><td><strong>Resting ECG</strong></td><td>{resting_ecg}</td></tr>
+                    <tr><td><strong>Maximum heart rate</strong></td><td>{max_hr} bpm</td></tr>
+                    <tr><td><strong>Chest pain type</strong></td><td>{chest_pain}</td></tr>
+                  </tbody>
+                </table>
+                """, unsafe_allow_html=True)
     footer()
 
 # ---------------------------------------------------------------------
@@ -1087,59 +1206,98 @@ elif page == "Model Insights":
     render_header(
         "MODEL INTERPRETABILITY / 03",
         "Model Insights",
-        "A transparent view of the saved Logistic Regression estimator and "
-        "the evaluation metrics reported for this project.",
+        "Explore model performance, evaluation metrics, and the machine learning approach used in this project.",
     )
     m1, m2, m3 = st.columns(3)
     m1.metric("Accuracy", "89.13%")
     m2.metric("Recall", "91.18%")
     m3.metric("ROC–AUC", "0.9341")
 
-    st.markdown("### Model coefficient overview")
-    if hasattr(model, "coef_"):
-        coef = pd.DataFrame({
-            "Feature": FEATURE_ORDER,
-            "Coefficient": np.asarray(model.coef_).ravel(),
-        })
-        coef["Absolute magnitude"] = coef["Coefficient"].abs()
-        coef = coef.sort_values("Absolute magnitude", ascending=True)
-        fig = px.bar(
-            coef, x="Coefficient", y="Feature", orientation="h",
-            color="Coefficient",
-            color_continuous_scale=["#FB7185", "#94A89E", "#10B981"],
-            title="Logistic Regression coefficients",
-        )
-        fig.update_layout(
-            height=560,
-            paper_bgcolor=C["surface"],
-            plot_bgcolor=C["surface"],
-            font_color=C["text"],
-            coloraxis_showscale=False,
-            margin=dict(l=10, r=15, t=55, b=20),
-        )
-        fig.update_xaxes(title="Coefficient (model scale)", zeroline=True, gridcolor=C["border"])
-        fig.update_yaxes(title="", gridcolor=C["border"])
-        st.plotly_chart(fig, use_container_width=True)
-        st.caption(
-            "Coefficient sign indicates direction of association with the model's "
-            "positive class, holding other encoded inputs constant. Magnitudes "
-            "should be interpreted cautiously because binary and scaled numerical "
-            "features have different units."
-        )
-    else:
-        st.info("Coefficient details are not available for this estimator.")
+    st.markdown("<div style='height:16px;'></div>", unsafe_allow_html=True)
 
-    st.markdown("### Evaluation metrics")
-    metrics = pd.DataFrame({
-        "Metric": ["Accuracy", "Recall", "ROC-AUC"],
-        "Reported result": ["89.13%", "91.18%", "0.9341"],
-        "What it describes": [
-            "Share of all test records classified correctly.",
-            "Share of positive cases correctly identified in the evaluation set.",
-            "Ability to rank positive cases above negative cases across thresholds.",
-        ],
-    })
-    st.dataframe(metrics, use_container_width=True, hide_index=True)
+    st.markdown(f"""
+    <div class="dash-card" style="overflow-x:auto;">
+      <div class="dash-card-header">
+        <span style="color:{C['accent_bright']};">{SVG_CHART}</span>
+        <h3 class="dash-card-title">Model Performance Comparison</h3>
+      </div>
+      <table class="cmp-table" style="min-width:520px;">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Accuracy</th>
+            <th>Recall</th>
+            <th>ROC-AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="best-row">
+            <td>Logistic Regression</td>
+            <td>89.13%</td>
+            <td>91.18%</td>
+            <td>0.9341</td>
+          </tr>
+          <tr>
+            <td>Decision Tree</td>
+            <td>77.17%</td>
+            <td>82.35%</td>
+            <td>0.8355</td>
+          </tr>
+          <tr>
+            <td>Random Forest</td>
+            <td>85.33%</td>
+            <td>87.25%</td>
+            <td>0.9252</td>
+          </tr>
+          <tr>
+            <td>XGBoost</td>
+            <td>88.04%</td>
+            <td>89.22%</td>
+            <td>0.9262</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("<div style='height:16px;'></div>", unsafe_allow_html=True)
+
+    st.markdown(f"""
+    <div class="dash-card" style="overflow-x:auto;">
+      <div class="dash-card-header">
+        <span style="color:{C['accent_bright']};">{SVG_TARGET}</span>
+        <h3 class="dash-card-title">Evaluation Metrics</h3>
+      </div>
+      <table class="cmp-table" style="min-width:520px;">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Reported Result</th>
+            <th>What It Describes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Accuracy</strong></td>
+            <td>89.13%</td>
+            <td>Share of all test records classified correctly.</td>
+          </tr>
+          <tr>
+            <td><strong>Recall</strong></td>
+            <td>91.18%</td>
+            <td>Share of positive cases correctly identified in the evaluation set.</td>
+          </tr>
+          <tr>
+            <td><strong>ROC-AUC</strong></td>
+            <td>0.9341</td>
+            <td>Ability to rank positive cases above negative cases across thresholds.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("<div style='height:12px;'></div>", unsafe_allow_html=True)
     st.warning(
         "These are the reported project metrics. The confusion matrix, precision, "
         "F1-score, validation protocol and threshold analysis are not reconstructed "
@@ -1158,7 +1316,7 @@ else:
         "path from structured patient inputs to a trained classifier output.",
     )
     st.markdown("### Dataset features used")
-    feature_table = pd.DataFrame([
+    features_rows = [
         ("Age", "Age in years"),
         ("Sex", "Dataset category: Male / Female"),
         ("ChestPainType", "ASY, ATA, NAP or TA"),
@@ -1170,36 +1328,25 @@ else:
         ("ExerciseAngina", "Exercise-induced angina"),
         ("Oldpeak", "ST depression value"),
         ("ST_Slope", "Up, Flat or Down"),
-    ], columns=["Variable", "Description"])
-    st.dataframe(feature_table, use_container_width=True, hide_index=True)
+    ]
+    feat_html = "".join(
+        f"<tr><td><strong>{var}</strong></td><td>{desc}</td></tr>"
+        for var, desc in features_rows
+    )
+    st.markdown(f"""
+    <div class="dash-card" style="overflow-x:auto;">
+      <table class="cmp-table" style="min-width:460px;">
+        <thead>
+          <tr>
+            <th>Variable</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>{feat_html}</tbody>
+      </table>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.markdown("### Inference pipeline")
-    st.code(
-        "Patient inputs\n"
-        "    ↓\n"
-        "Categorical encoding (training-compatible columns)\n"
-        "    ↓\n"
-        "StandardScaler on Age, RestingBP, Cholesterol, MaxHR, Oldpeak\n"
-        "    ↓\n"
-        "Logistic Regression\n"
-        "    ↓\n"
-        "Predicted class + predict_proba scores",
-        language="text",
-    )
     st.markdown("### Technology")
-    st.write("Python · Pandas · NumPy · Scikit-learn · Joblib · Streamlit · Plotly")
-    st.markdown("### Limitations and responsible use")
-    st.write("- This is an educational model demonstration, not a medical device.")
-    st.write(
-        "- Model outputs depend on the training dataset and may not generalize "
-        "to every population or clinical setting."
-    )
-    st.write(
-        "- A negative output must not be interpreted as proof that a person "
-        "does not have heart disease."
-    )
-    st.write(
-        "- Do not enter identifiable patient information. No patient history "
-        "is intentionally stored by this application."
-    )
+    st.write("Python · Pandas · NumPy · Scikit-learn · Joblib · Streamlit")
     footer()
