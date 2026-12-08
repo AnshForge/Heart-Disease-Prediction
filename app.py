@@ -149,7 +149,10 @@ st.markdown(f"""
   --accent-hover: {C["accent_hover"]};
   --accent-soft: {C["accent_soft"]};
 }}
-
+/* Hide Streamlit's built-in menu */
+[data-testid="stMainMenu"] {{
+    display: none !important;
+}}
 html, body, [data-testid="stAppViewContainer"] {{
   background-color: var(--app-bg) !important;
   background-image: {C["bg_grad"]} !important;
