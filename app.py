@@ -10,7 +10,6 @@ import streamlit as st
 # ---------------------------------------------------------------------
 st.set_page_config(
     page_title="Heart Disease Prediction",
-    page_icon="♥",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -88,7 +87,7 @@ if dark:
         "sidebar": "#08120E",
         "surface": "#0C1813",
         "surface2": "#10211A",
-        "surface_glass": "rgba(12, 24, 19, 0.88)",
+        "surface_glass": "rgba(12, 24, 19, 0.92)",
         "text": "#F8FAFC",
         "muted": "#CBD5E1",
         "border": "#1B3126",
@@ -153,7 +152,7 @@ st.markdown(f"""
 
 /* Hide Streamlit's built-in menu */
 [data-testid="stMainMenu"] {{
-    display: none !important;
+  display: none !important;
 }}
 
 html, body, [data-testid="stAppViewContainer"] {{
@@ -170,16 +169,16 @@ html, body, [data-testid="stAppViewContainer"] {{
 /* Keep GitHub Fork link visible in both themes */
 [data-testid="stToolbar"] a[href*="github.com"],
 [data-testid="stAppToolbar"] a[href*="github.com"] {{
-    color: {C["text"]} !important;
-    opacity: 1 !important;
-    visibility: visible !important;
+  color: {C["text"]} !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }}
 
 [data-testid="stToolbar"] a[href*="github.com"] svg,
 [data-testid="stAppToolbar"] a[href*="github.com"] svg {{
-    fill: currentColor !important;
-    stroke: currentColor !important;
-    opacity: 1 !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  opacity: 1 !important;
 }}
 
 [data-testid="stAppViewContainer"] * {{
@@ -192,46 +191,45 @@ html, body, [data-testid="stAppViewContainer"] {{
   padding-bottom: 2.5rem;
 }}
 
-/* Sidebar */
+/* Static 20% / 80% Laptop-First Layout & Disabled Sidebar Collapse/Drag */
+[data-testid="stSidebarHeader"],
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stExpandSidebarButton"],
+[data-testid="collapsedControl"],
+[data-testid="stSidebarResizeHandle"],
+[data-testid="stSidebar"] [role="separator"] {{
+  display: none !important;
+  pointer-events: none !important;
+}}
+
 [data-testid="stSidebar"] {{
   background: var(--sidebar-bg) !important;
   border-right: 1px solid var(--border) !important;
+  resize: none !important;
 }}
 
-[data-testid="stSidebarHeader"] {{
-  padding: 0.9rem 1rem 0.25rem 1rem !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+@media (min-width: 769px) {{
+  [data-testid="stSidebar"] {{
+    width: 20vw !important;
+    min-width: 240px !important;
+    max-width: 20vw !important;
+    flex: 0 0 20vw !important;
+  }}
+  [data-testid="stMain"] {{
+    width: 80vw !important;
+    flex: 1 1 80vw !important;
+  }}
 }}
 
-[data-testid="stSidebarCollapseButton"] button,
-[data-testid="stExpandSidebarButton"],
-[data-testid="stExpandSidebarButton"] button,
-[data-testid="collapsedControl"] button
-{{
-  width: 38px !important;
-  height: 38px !important;
-  border-radius: 10px !important;
-  border: 1px solid {C["border"]} !important;
-  background-color: {C["surface"]} !important;
-  color: {C["text"]} !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-shadow: {C["shadow"]} !important;
-}}
-
-[data-testid="stSidebarCollapseButton"] *,
-[data-testid="stExpandSidebarButton"] *,
-[data-testid="collapsedControl"] *
-{{
-  fill: {C["text"]} !important;
-  color: {C["text"]} !important;
+@media (max-width: 768px) {{
+  [data-testid="stMain"] .block-container {{
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }}
 }}
 
 [data-testid="stSidebar"] [data-testid="stSidebarContent"] {{
-  padding-top: 0.5rem;
+  padding-top: 1.1rem;
 }}
 
 [data-testid="stSidebar"] p,
@@ -247,7 +245,7 @@ h1, h2, h3, h4, .stMarkdown, .stText {{
 }}
 
 p, li, [data-testid="stCaptionContainer"] {{
-  color: var(--muted);
+  color: var(--muted) !important;
 }}
 
 /* Sidebar Navigation Buttons */
@@ -289,7 +287,8 @@ p, li, [data-testid="stCaptionContainer"] {{
   box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25) !important;
 }}
 
-[data-testid="stSidebar"] .stButton > button[kind="primary"] p {{
+[data-testid="stSidebar"] .stButton > button[kind="primary"] p,
+[data-testid="stSidebar"] .stButton > button[kind="primary"] span {{
   color: #FFFFFF !important;
 }}
 
@@ -372,19 +371,19 @@ input, textarea {{
 
 /* Select boxes and dropdown text — theme-aware */
 div[data-baseweb="select"] > div {{
-    background-color: {C["input"]} !important;
-    border: 1px solid {C["border"]} !important;
-    color: {C["text"]} !important;
+  background-color: {C["input"]} !important;
+  border: 1px solid {C["border"]} !important;
+  color: {C["text"]} !important;
 }}
 
 div[data-baseweb="select"] [role="combobox"],
 div[data-baseweb="select"] span {{
-    color: {C["text"]} !important;
+  color: {C["text"]} !important;
 }}
 
 div[data-baseweb="select"] svg {{
-    fill: {C["text"]} !important;
-    color: {C["text"]} !important;
+  fill: {C["text"]} !important;
+  color: {C["text"]} !important;
 }}
 
 /* Dropdown menu */
@@ -392,26 +391,26 @@ div[data-baseweb="select"] svg {{
 [data-baseweb="popover"] > div,
 [role="listbox"],
 [role="option"] {{
-    background-color: {C["surface"]} !important;
-    color: {C["text"]} !important;
+  background-color: {C["surface"]} !important;
+  color: {C["text"]} !important;
 }}
 
 [data-baseweb="popover"] *,
 [role="listbox"] *,
 [role="option"] {{
-    color: {C["text"]} !important;
+  color: {C["text"]} !important;
 }}
 
 [role="option"]:hover,
 [role="option"][aria-selected="true"] {{
-    background-color: {C["surface2"]} !important;
+  background-color: {C["surface2"]} !important;
 }}
 
 /* Form labels */
 [data-testid="stWidgetLabel"] *,
 [data-testid="stWidgetLabel"] p,
 [data-testid="stMarkdownContainer"] label {{
-    color: {C["text"]} !important;
+  color: {C["text"]} !important;
 }}
 
 /* Alerts */
@@ -642,12 +641,6 @@ hr {{
   gap: 7px;
 }}
 
-.wf-step.active {{
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-bright);
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.2);
-}}
-
 .wf-step-lbl {{
   font-size: 0.72rem;
   font-weight: 600;
@@ -683,10 +676,6 @@ hr {{
   background: {C["table_highlight"]};
   color: var(--accent-bright);
   font-weight: 700;
-}}
-
-.cmp-table tr:last-child td {{
-  border-bottom: none;
 }}
 
 /* Disclaimer Banner */
@@ -812,13 +801,13 @@ HEART_HERO_SVG = f"""
 # ---------------------------------------------------------------------
 with st.sidebar:
     st.markdown(f"""
-    <div style="display:flex;align-items:center;gap:12px;padding:4px 2px 14px 2px;border-bottom:1px solid {C['border']};">
-      <div style="width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,{C['accent']},{C['accent_hover']});display:flex;align-items:center;justify-content:center;color:#FFFFFF;flex-shrink:0;box-shadow:0 4px 12px rgba(16,185,129,0.3);">
+    <div style="display:flex;align-items:center;gap:10px;padding:4px 2px 14px 2px;border-bottom:1px solid {C['border']};">
+      <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,{C['accent']},{C['accent_hover']});display:flex;align-items:center;justify-content:center;color:#FFFFFF;flex-shrink:0;box-shadow:0 4px 12px rgba(16,185,129,0.3);">
         {SVG_BRAND}
       </div>
-      <div>
-        <div style="font-size:1.22rem;font-weight:800;line-height:1.18;letter-spacing:-0.02em;color:{C['text']};">Heart Disease Prediction</div>
-        <div style="font-size:0.74rem;color:{C['muted']};margin-top:2px;">Machine Learning • Health Analytics</div>
+      <div style="min-width:0;">
+        <div style="font-size:clamp(1.04rem, 1.15vw, 1.18rem);font-weight:800;line-height:1.2;letter-spacing:-0.02em;color:{C['text']};white-space:nowrap;">Heart Disease Prediction</div>
+        <div style="font-size:0.72rem;color:{C['muted']};margin-top:2px;white-space:nowrap;">Machine Learning • Health Analytics</div>
       </div>
     </div>
     """, unsafe_allow_html=True)
@@ -884,12 +873,11 @@ if not artifacts_ready:
 page = st.session_state.nav_page
 
 
-
 # ---------------------------------------------------------------------
 # Shared Header (with Theme Switch) & Footer
 # ---------------------------------------------------------------------
 def render_header(kicker: str, title: str, description: str, show_heart: bool = False):
-    dark = st.session_state.ui_theme == "Dark"
+    dark_mode = st.session_state.ui_theme == "Dark"
 
     col_left, col_right = st.columns([0.74, 0.26])
 
@@ -908,10 +896,10 @@ def render_header(kicker: str, title: str, description: str, show_heart: bool = 
             if st.button(
                 "☀ Light",
                 key="theme_light_btn",
-                type="primary" if not dark else "secondary",
+                type="primary" if not dark_mode else "secondary",
                 use_container_width=True,
             ):
-                if dark:
+                if dark_mode:
                     st.session_state.ui_theme = "Light"
                     st.rerun()
 
@@ -919,10 +907,10 @@ def render_header(kicker: str, title: str, description: str, show_heart: bool = 
             if st.button(
                 "🌙 Dark",
                 key="theme_dark_btn",
-                type="primary" if dark else "secondary",
+                type="primary" if dark_mode else "secondary",
                 use_container_width=True,
             ):
-                if not dark:
+                if not dark_mode:
                     st.session_state.ui_theme = "Dark"
                     st.rerun()
 
@@ -1031,10 +1019,10 @@ if page == "Overview":
         ("Deployment", False),
     ]
     wf_html = "".join(
-        f'<div class="wf-step {"active" if active else ""}">'
-        f'<div style="color:{C["accent_bright"] if active else C["muted"]};">{SVG_LAYERS}</div>'
+        f'<div class="wf-step">'
+        f'<div style="color:{C["muted"]};">{SVG_LAYERS}</div>'
         f'<div class="wf-step-lbl">{label}</div></div>'
-        for label, active in wf_steps
+        for label, _ in wf_steps
     )
     st.markdown(f"""
     <div class="dash-card">
@@ -1179,7 +1167,7 @@ elif page == "Patient Assessment":
         if resting_bp == 0:
             resting_bp = 133
 
-        # Exact training schema: 15 columns, in the model's stored ord
+        # Exact training schema: 15 columns, in the model's stored order
         row = {
             "Age": age,
             "RestingBP": resting_bp,
@@ -1229,7 +1217,7 @@ elif page == "Patient Assessment":
             f'    <div style="width:40px;height:40px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid {res_color};display:flex;align-items:center;justify-content:center;color:{res_color};flex-shrink:0;">{res_icon}</div>'
             f'    <div class="result-label" style="color:{res_color};margin:0;">{res_title}</div>'
             f'  </div>'
-            f'  <p style="color:{C["text"]};font-size:0.95rem;line-height:1.55;margin:0;">{res_sub}</p>'
+            f'  <p style="color:{C["text"]} !important;font-size:0.95rem;line-height:1.55;margin:0;">{res_sub}</p>'
             f'</div>',
             unsafe_allow_html=True,
         )
