@@ -128,6 +128,7 @@ else:
         "table_highlight": "rgba(16, 185, 129, 0.12)",
     }
 
+
 # ---------------------------------------------------------------------
 # Global CSS
 # ---------------------------------------------------------------------
@@ -149,10 +150,12 @@ st.markdown(f"""
   --accent-hover: {C["accent_hover"]};
   --accent-soft: {C["accent_soft"]};
 }}
+
 /* Hide Streamlit's built-in menu */
 [data-testid="stMainMenu"] {{
     display: none !important;
 }}
+
 html, body, [data-testid="stAppViewContainer"] {{
   background-color: var(--app-bg) !important;
   background-image: {C["bg_grad"]} !important;
@@ -162,6 +165,21 @@ html, body, [data-testid="stAppViewContainer"] {{
 
 [data-testid="stHeader"] {{
   background: transparent !important;
+}}
+
+/* Keep GitHub Fork link visible in both themes */
+[data-testid="stToolbar"] a[href*="github.com"],
+[data-testid="stAppToolbar"] a[href*="github.com"] {{
+    color: {C["text"]} !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}}
+
+[data-testid="stToolbar"] a[href*="github.com"] svg,
+[data-testid="stAppToolbar"] a[href*="github.com"] svg {{
+    fill: currentColor !important;
+    stroke: currentColor !important;
+    opacity: 1 !important;
 }}
 
 [data-testid="stAppViewContainer"] * {{
@@ -179,12 +197,14 @@ html, body, [data-testid="stAppViewContainer"] {{
   background: var(--sidebar-bg) !important;
   border-right: 1px solid var(--border) !important;
 }}
+
 [data-testid="stSidebarHeader"] {{
   padding: 0.9rem 1rem 0.25rem 1rem !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
 }}
+
 [data-testid="stSidebarCollapseButton"] button,
 [data-testid="stExpandSidebarButton"],
 [data-testid="stExpandSidebarButton"] button,
@@ -201,6 +221,7 @@ html, body, [data-testid="stAppViewContainer"] {{
   justify-content: center !important;
   box-shadow: {C["shadow"]} !important;
 }}
+
 [data-testid="stSidebarCollapseButton"] *,
 [data-testid="stExpandSidebarButton"] *,
 [data-testid="collapsedControl"] *
@@ -208,9 +229,11 @@ html, body, [data-testid="stAppViewContainer"] {{
   fill: {C["text"]} !important;
   color: {C["text"]} !important;
 }}
+
 [data-testid="stSidebar"] [data-testid="stSidebarContent"] {{
   padding-top: 0.5rem;
 }}
+
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] span,
 [data-testid="stSidebar"] div,
@@ -222,6 +245,7 @@ html, body, [data-testid="stAppViewContainer"] {{
 h1, h2, h3, h4, .stMarkdown, .stText {{
   color: var(--app-text) !important;
 }}
+
 p, li, [data-testid="stCaptionContainer"] {{
   color: var(--muted);
 }}
@@ -242,6 +266,7 @@ p, li, [data-testid="stCaptionContainer"] {{
   transition: all 0.18s ease !important;
   min-height: 42px !important;
 }}
+
 [data-testid="stSidebar"] .stButton > button > div {{
   width: 100%;
   display: flex;
@@ -249,11 +274,13 @@ p, li, [data-testid="stCaptionContainer"] {{
   align-items: center;
   gap: 8px;
 }}
+
 [data-testid="stSidebar"] .stButton > button:hover {{
   background: var(--accent-soft) !important;
   color: var(--app-text) !important;
   border-color: var(--border) !important;
 }}
+
 [data-testid="stSidebar"] .stButton > button[kind="primary"] {{
   background: linear-gradient(90deg, {C["accent"]} 0%, {C["accent_hover"]} 100%) !important;
   color: #FFFFFF !important;
@@ -261,6 +288,7 @@ p, li, [data-testid="stCaptionContainer"] {{
   border: 1px solid {C["accent"]} !important;
   box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25) !important;
 }}
+
 [data-testid="stSidebar"] .stButton > button[kind="primary"] p {{
   color: #FFFFFF !important;
 }}
@@ -278,6 +306,7 @@ p, li, [data-testid="stCaptionContainer"] {{
   font-weight: 600 !important;
   box-shadow: 0 4px 14px rgba(16, 185, 129, 0.22);
 }}
+
 [data-testid="stMain"] .stButton > button[kind="primary"] p,
 [data-testid="stMain"] .stButton > button[kind="primary"] span,
 [data-testid="stMain"] .stFormSubmitButton > button p,
@@ -285,6 +314,7 @@ p, li, [data-testid="stCaptionContainer"] {{
 [data-testid="stMain"] button[kind="primaryFormSubmit"] p {{
   color: #FFFFFF !important;
 }}
+
 [data-testid="stMain"] .stButton > button[kind="secondary"] {{
   width: 100%;
   min-height: 42px;
@@ -294,10 +324,12 @@ p, li, [data-testid="stCaptionContainer"] {{
   border: 1px solid var(--border) !important;
   font-weight: 600 !important;
 }}
+
 [data-testid="stMain"] .stButton > button[kind="secondary"] p,
 [data-testid="stMain"] .stButton > button[kind="secondary"] span {{
   color: var(--app-text) !important;
 }}
+
 [data-testid="stMain"] .stButton > button[kind="primary"]:hover,
 [data-testid="stMain"] .stFormSubmitButton > button:hover {{
   background: {C["accent_hover"]} !important;
@@ -319,42 +351,70 @@ div[data-baseweb="select"] > div > div,
   border-color: var(--border) !important;
   border-radius: 10px !important;
 }}
+
 [data-testid="stNumberInput"] > div {{
   overflow: hidden !important;
 }}
+
 [data-testid="stNumberInput"] button {{
   background-color: {C["surface2"]} !important;
   color: {C["text"]} !important;
   border-color: var(--border) !important;
 }}
+
 [data-testid="stNumberInput"] button svg {{
   fill: {C["text"]} !important;
 }}
+
 input, textarea {{
   color: {C["text"]} !important;
 }}
-div[data-baseweb="select"] *,
+
+/* Select boxes and dropdown text — theme-aware */
+div[data-baseweb="select"] > div {{
+    background-color: {C["input"]} !important;
+    border: 1px solid {C["border"]} !important;
+    color: {C["text"]} !important;
+}}
+
+div[data-baseweb="select"] [role="combobox"],
+div[data-baseweb="select"] span {{
+    color: {C["text"]} !important;
+}}
+
+div[data-baseweb="select"] svg {{
+    fill: {C["text"]} !important;
+    color: {C["text"]} !important;
+}}
+
+/* Dropdown menu */
+[data-baseweb="popover"],
+[data-baseweb="popover"] > div,
+[role="listbox"],
+[role="option"] {{
+    background-color: {C["surface"]} !important;
+    color: {C["text"]} !important;
+}}
+
 [data-baseweb="popover"] *,
 [role="listbox"] *,
 [role="option"] {{
-  color: {C["text"]} !important;
+    color: {C["text"]} !important;
 }}
-[role="listbox"],
-[data-baseweb="popover"],
-[data-baseweb="popover"] > div,
-ul[data-baseweb="menu"],
-[role="option"] {{
-  background-color: {C["surface"]} !important;
-  color: {C["text"]} !important;
-}}
-[data-baseweb="popover"] {{
-  border: 1px solid var(--border) !important;
-  border-radius: 10px !important;
-}}
+
 [role="option"]:hover,
 [role="option"][aria-selected="true"] {{
-  background-color: {C["surface2"]} !important;
+    background-color: {C["surface2"]} !important;
 }}
+
+/* Form labels */
+[data-testid="stWidgetLabel"] *,
+[data-testid="stWidgetLabel"] p,
+[data-testid="stMarkdownContainer"] label {{
+    color: {C["text"]} !important;
+}}
+
+/* Alerts */
 [data-testid="stAlert"],
 [data-testid="stAlert"] > div {{
   background-color: {C["surface"]} !important;
@@ -362,9 +422,11 @@ ul[data-baseweb="menu"],
   border-radius: 12px !important;
   color: {C["text"]} !important;
 }}
+
 [data-testid="stAlert"] * {{
   color: {C["text"]} !important;
 }}
+
 [data-testid="stForm"] {{
   background: var(--surface);
   border: 1px solid var(--border);
@@ -372,6 +434,7 @@ ul[data-baseweb="menu"],
   border-radius: 16px;
   box-shadow: {C["shadow"]};
 }}
+
 [data-testid="stExpander"],
 [data-testid="stExpander"] details,
 [data-testid="stExpander"] summary {{
@@ -380,9 +443,11 @@ ul[data-baseweb="menu"],
   border-radius: 12px;
   color: var(--app-text) !important;
 }}
+
 [data-testid="stExpander"] summary:hover {{
   background-color: var(--surface-2) !important;
 }}
+
 [data-testid="stExpander"] summary * {{
   color: var(--app-text) !important;
 }}
@@ -395,9 +460,11 @@ ul[data-baseweb="menu"],
   padding: 16px 18px !important;
   box-shadow: {C["shadow"]} !important;
 }}
+
 [data-testid="stMetricLabel"] p {{
   color: var(--muted) !important;
 }}
+
 [data-testid="stMetricValue"] {{
   color: var(--app-text) !important;
 }}
@@ -415,6 +482,7 @@ hr {{
   text-transform: uppercase;
   margin-bottom: 0.35rem;
 }}
+
 .hero-title {{
   font-size: clamp(1.9rem, 3.6vw, 2.75rem);
   font-weight: 800;
@@ -423,6 +491,7 @@ hr {{
   color: var(--app-text);
   margin: 0 0 0.55rem 0;
 }}
+
 .hero-desc {{
   font-size: 0.98rem;
   line-height: 1.55;
@@ -442,6 +511,7 @@ hr {{
   box-shadow: {C["shadow"]};
   height: 100%;
 }}
+
 .kpi-icon {{
   width: 44px;
   height: 44px;
@@ -454,6 +524,7 @@ hr {{
   flex-shrink: 0;
   color: var(--accent-bright);
 }}
+
 .kpi-val {{
   font-size: 1.55rem;
   font-weight: 800;
@@ -461,6 +532,7 @@ hr {{
   color: var(--app-text);
   letter-spacing: -0.02em;
 }}
+
 .kpi-lbl {{
   font-size: 0.82rem;
   color: var(--muted);
@@ -476,27 +548,32 @@ hr {{
   box-shadow: {C["shadow"]};
   height: 100%;
 }}
+
 .dash-card-header {{
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 14px;
 }}
+
 .dash-card-title {{
   font-size: 1.08rem;
   font-weight: 700;
   color: var(--app-text);
   margin: 0;
 }}
+
 .dash-card p {{
   font-size: 0.92rem;
   line-height: 1.6;
   color: var(--muted);
   margin-bottom: 10px;
 }}
+
 .dash-card p:last-child {{
   margin-bottom: 0;
 }}
+
 .hl-green {{
   color: var(--accent-bright);
   font-weight: 600;
@@ -510,6 +587,7 @@ hr {{
   flex-direction: column;
   gap: 11px;
 }}
+
 .obj-item {{
   display: flex;
   align-items: center;
@@ -517,6 +595,7 @@ hr {{
   font-size: 0.92rem;
   color: var(--app-text);
 }}
+
 .obj-check {{
   width: 20px;
   height: 20px;
@@ -537,16 +616,19 @@ hr {{
   align-items: stretch;
   margin-top: 8px;
 }}
+
 @media (max-width: 1100px) {{
   .wf-grid {{
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }}
 }}
+
 @media (max-width: 600px) {{
   .wf-grid {{
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }}
 }}
+
 .wf-step {{
   background: {C["input"]};
   border: 1px solid var(--border);
@@ -559,11 +641,13 @@ hr {{
   justify-content: center;
   gap: 7px;
 }}
+
 .wf-step.active {{
   background: var(--accent-soft);
   border: 1px solid var(--accent-bright);
   box-shadow: 0 0 14px rgba(16, 185, 129, 0.2);
 }}
+
 .wf-step-lbl {{
   font-size: 0.72rem;
   font-weight: 600;
@@ -579,6 +663,7 @@ hr {{
   margin-top: 4px;
   border: 1px solid var(--border);
 }}
+
 .cmp-table th {{
   text-align: left;
   padding: 11px 14px;
@@ -587,16 +672,19 @@ hr {{
   border: 1px solid var(--border);
   background: {C["table_head"]};
 }}
+
 .cmp-table td {{
   padding: 11px 14px;
   color: var(--app-text);
   border: 1px solid var(--border);
 }}
+
 .cmp-table tr.best-row td {{
   background: {C["table_highlight"]};
   color: var(--accent-bright);
   font-weight: 700;
 }}
+
 .cmp-table tr:last-child td {{
   border-bottom: none;
 }}
@@ -624,12 +712,14 @@ hr {{
   color: var(--muted) !important;
   margin: 14px 0 8px 2px;
 }}
+
 .sb-info-row {{
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 7px 4px;
 }}
+
 .sb-info-icon {{
   width: 30px;
   height: 30px;
@@ -642,17 +732,20 @@ hr {{
   color: var(--accent-bright);
   flex-shrink: 0;
 }}
+
 .sb-info-title {{
   font-size: 0.74rem;
   color: var(--muted) !important;
   line-height: 1.2;
 }}
+
 .sb-info-val {{
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--app-text) !important;
   line-height: 1.3;
 }}
+
 .sb-disclaimer {{
   background: {C["surface"]};
   border: 1px solid var(--border);
@@ -672,10 +765,12 @@ hr {{
   background: var(--surface);
   box-shadow: {C["shadow"]};
 }}
+
 .result-good {{ border-color: {C["green"]}; }}
 .result-watch {{ border-color: {C["red"]}; }}
 .result-label {{ font-size: 1.2rem; font-weight: 700; }}
 .result-value {{ font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; }}
+
 .footer {{
   color: var(--muted);
   font-size: 0.8rem;
@@ -684,6 +779,7 @@ hr {{
 }}
 </style>
 """, unsafe_allow_html=True)
+
 
 # ---------------------------------------------------------------------
 # SVG Icons (inline, zero external dependencies)
