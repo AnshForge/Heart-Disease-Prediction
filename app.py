@@ -140,23 +140,12 @@ html, body, [data-testid="stAppViewContainer"] {{
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }}
 
-[data-testid="stHeader"] {{
-  background: transparent !important;
-}}
-
-/* Keep GitHub Fork link visible in both themes */
-[data-testid="stToolbar"] a[href*="github.com"],
-[data-testid="stAppToolbar"] a[href*="github.com"] {{
-  color: {C["text"]} !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}}
-
-[data-testid="stToolbar"] a[href*="github.com"] svg,
-[data-testid="stAppToolbar"] a[href*="github.com"] svg {{
-  fill: currentColor !important;
-  stroke: currentColor !important;
-  opacity: 1 !important;
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stAppToolbar"],
+[data-testid="manage-app-button"],
+.stAppDeployButton {{
+  display: none !important;
 }}
 
 [data-testid="stAppViewContainer"] * {{
