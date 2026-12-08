@@ -1090,13 +1090,12 @@ elif page == "Patient Assessment":
         c1, c2, c3 = st.columns(3)
         with c1:
             chest_pain = st.selectbox(
-                "Chest pain type", ["ASY", "ATA", "NAP", "TA"],
-                help="ASY: asymptomatic; ATA: atypical angina; NAP: non-anginal pain; TA: typical angina."
+                "Chest pain type", ["ASY", "ATA", "NAP", "TA"]
             )
         with c2:
             resting_bp = st.number_input(
                 "Resting blood pressure (mmHg)", min_value=50, max_value=250,
-                value=120, step=1, help="Resting systolic blood pressure."
+                value=120, step=1
             )
         with c3:
             cholesterol = st.number_input(
