@@ -71,61 +71,35 @@ except Exception as exc:
     load_error = str(exc)
 
 # ---------------------------------------------------------------------
-# Session state for theme & navigation
+# Session state for navigation
 # ---------------------------------------------------------------------
-if "ui_theme" not in st.session_state:
-    st.session_state.ui_theme = "Dark"
 if "nav_page" not in st.session_state:
     st.session_state.nav_page = "Overview"
 
-dark = st.session_state.ui_theme == "Dark"
+dark = False
 
-if dark:
-    C = {
-        "bg": "#060D0A",
-        "bg_grad": "radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.16) 0%, rgba(6, 13, 10, 0) 42%)",
-        "sidebar": "#08120E",
-        "surface": "#0C1813",
-        "surface2": "#10211A",
-        "surface_glass": "rgba(12, 24, 19, 0.92)",
-        "text": "#F8FAFC",
-        "muted": "#CBD5E1",
-        "border": "#1B3126",
-        "border_strong": "rgba(16, 185, 129, 0.35)",
-        "accent": "#10B981",
-        "accent_bright": "#34D399",
-        "accent_hover": "#059669",
-        "accent_soft": "rgba(16, 185, 129, 0.14)",
-        "green": "#34D399",
-        "red": "#FB7185",
-        "input": "#0A1510",
-        "shadow": "0 10px 30px rgba(0, 0, 0, 0.35)",
-        "table_head": "#0F1E17",
-        "table_highlight": "rgba(16, 185, 129, 0.18)",
-    }
-else:
-    C = {
-        "bg": "#F4F7F6",
-        "bg_grad": "radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.08) 0%, rgba(244, 247, 246, 0) 45%)",
-        "sidebar": "#FFFFFF",
-        "surface": "#FFFFFF",
-        "surface2": "#F0FDF4",
-        "surface_glass": "#FFFFFF",
-        "text": "#0F172A",
-        "muted": "#334155",
-        "border": "#DCE5E1",
-        "border_strong": "rgba(5, 150, 105, 0.35)",
-        "accent": "#059669",
-        "accent_bright": "#10B981",
-        "accent_hover": "#047857",
-        "accent_soft": "rgba(5, 150, 105, 0.10)",
-        "green": "#059669",
-        "red": "#DC2626",
-        "input": "#FFFFFF",
-        "shadow": "0 6px 24px rgba(15, 23, 42, 0.06)",
-        "table_head": "#F8FAFC",
-        "table_highlight": "rgba(16, 185, 129, 0.12)",
-    }
+C = {
+    "bg": "#F4F7F6",
+    "bg_grad": "radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.08) 0%, rgba(244, 247, 246, 0) 45%)",
+    "sidebar": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "surface2": "#F0FDF4",
+    "surface_glass": "#FFFFFF",
+    "text": "#0F172A",
+    "muted": "#334155",
+    "border": "#DCE5E1",
+    "border_strong": "rgba(5, 150, 105, 0.35)",
+    "accent": "#059669",
+    "accent_bright": "#10B981",
+    "accent_hover": "#047857",
+    "accent_soft": "rgba(5, 150, 105, 0.10)",
+    "green": "#059669",
+    "red": "#DC2626",
+    "input": "#FFFFFF",
+    "shadow": "0 6px 24px rgba(15, 23, 42, 0.06)",
+    "table_head": "#F8FAFC",
+    "table_highlight": "rgba(16, 185, 129, 0.12)",
+}
 
 
 # ---------------------------------------------------------------------
@@ -885,48 +859,27 @@ page = st.session_state.nav_page
 
 
 # ---------------------------------------------------------------------
-# Shared Header (with Theme Switch) & Footer
+# Shared Header & Footer
 # ---------------------------------------------------------------------
 def render_header(kicker: str, title: str, description: str, show_heart: bool = False):
-    dark_mode = st.session_state.ui_theme == "Dark"
-
-    col_left, col_right = st.columns([0.74, 0.26])
-
-    with col_left:
+    if show_heart:
+        col_left, col_right = st.columns([0.74, 0.26])
+        with col_left:
+            st.markdown(
+                f'<div class="eyebrow">{kicker}</div>'
+                f'<h1 class="hero-title">{title}</h1>'
+                f'<p class="hero-desc">{description}</p>',
+                unsafe_allow_html=True,
+            )
+        with col_right:
+            st.markdown(HEART_HERO_SVG, unsafe_allow_html=True)
+    else:
         st.markdown(
             f'<div class="eyebrow">{kicker}</div>'
             f'<h1 class="hero-title">{title}</h1>'
             f'<p class="hero-desc">{description}</p>',
             unsafe_allow_html=True,
         )
-
-    with col_right:
-        t1, t2 = st.columns(2)
-
-        with t1:
-            if st.button(
-                "☀ Light",
-                key="theme_light_btn",
-                type="primary" if not dark_mode else "secondary",
-                use_container_width=True,
-            ):
-                if dark_mode:
-                    st.session_state.ui_theme = "Light"
-                    st.rerun()
-
-        with t2:
-            if st.button(
-                "🌙 Dark",
-                key="theme_dark_btn",
-                type="primary" if dark_mode else "secondary",
-                use_container_width=True,
-            ):
-                if not dark_mode:
-                    st.session_state.ui_theme = "Dark"
-                    st.rerun()
-
-    if show_heart:
-        st.markdown(HEART_HERO_SVG, unsafe_allow_html=True)
 
 
 def footer():
