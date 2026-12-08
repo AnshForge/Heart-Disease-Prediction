@@ -185,8 +185,8 @@ html, body, [data-testid="stAppViewContainer"] {{
 [data-testid="stSidebarCollapseButton"] button,
 [data-testid="stExpandSidebarButton"],
 [data-testid="stExpandSidebarButton"] button,
-[data-testid="collapsedControl"] button,
-[data-testid="stHeader"] button[kind="headerNoPadding"] {{
+[data-testid="collapsedControl"] button
+{{
   width: 38px !important;
   height: 38px !important;
   border-radius: 10px !important;
@@ -200,8 +200,8 @@ html, body, [data-testid="stAppViewContainer"] {{
 }}
 [data-testid="stSidebarCollapseButton"] *,
 [data-testid="stExpandSidebarButton"] *,
-[data-testid="collapsedControl"] *,
-[data-testid="stHeader"] button[kind="headerNoPadding"] * {{
+[data-testid="collapsedControl"] *
+{{
   fill: {C["text"]} !important;
   color: {C["text"]} !important;
 }}
