@@ -792,7 +792,10 @@ page = st.session_state.nav_page
 # Shared Header (with Theme Switch) & Footer
 # ---------------------------------------------------------------------
 def render_header(kicker: str, title: str, description: str, show_heart: bool = False):
+    dark = st.session_state.ui_theme == "Dark"
+
     col_left, col_right = st.columns([0.74, 0.26])
+
     with col_left:
         st.markdown(
             f'<div class="eyebrow">{kicker}</div>'
@@ -800,8 +803,10 @@ def render_header(kicker: str, title: str, description: str, show_heart: bool = 
             f'<p class="hero-desc">{description}</p>',
             unsafe_allow_html=True,
         )
+
     with col_right:
-      t1, t2, t3 = st.columns([1, 1, 0.65])
+        t1, t2, t3 = st.columns([1, 1, 0.65])
+
         with t1:
             if st.button(
                 "☀ Light",
@@ -812,6 +817,7 @@ def render_header(kicker: str, title: str, description: str, show_heart: bool = 
                 if dark:
                     st.session_state.ui_theme = "Light"
                     st.rerun()
+
         with t2:
             if st.button(
                 "🌙 Dark",
@@ -822,6 +828,7 @@ def render_header(kicker: str, title: str, description: str, show_heart: bool = 
                 if not dark:
                     st.session_state.ui_theme = "Dark"
                     st.rerun()
+
         with t3:
             github_color = "#F8FAFC" if dark else "#111827"
 
@@ -853,13 +860,13 @@ def render_header(kicker: str, title: str, description: str, show_heart: bool = 
         if show_heart:
             st.markdown(HEART_HERO_SVG, unsafe_allow_html=True)
 
-
 def footer():
     st.markdown(
         '<div class="footer">Heart Disease Prediction · Machine Learning Demonstration · '
         'Not a medical device or diagnostic service</div>',
         unsafe_allow_html=True,
     )
+  
 
 
 # ---------------------------------------------------------------------
