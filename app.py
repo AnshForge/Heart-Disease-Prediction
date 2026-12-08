@@ -370,6 +370,13 @@ input, textarea {{
 }}
 
 /* Select boxes and dropdown text — theme-aware */
+[data-testid="stSelectbox"] div[data-baseweb="select"],
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+[data-testid="stSelectbox"] div[data-baseweb="select"] div {{
+  background-color: {C["input"]} !important;
+  color: {C["text"]} !important;
+}}
+
 div[data-baseweb="select"] > div {{
   background-color: {C["input"]} !important;
   border: 1px solid {C["border"]} !important;
