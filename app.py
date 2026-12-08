@@ -391,11 +391,21 @@ div[data-baseweb="select"] svg {{
   background-color: {C["surface2"]} !important;
 }}
 
-/* Form labels */
+/* Form labels & tooltip icons */
 [data-testid="stWidgetLabel"] *,
 [data-testid="stWidgetLabel"] p,
 [data-testid="stMarkdownContainer"] label {{
   color: {C["text"]} !important;
+}}
+[data-testid="stTooltipIcon"],
+[data-testid="stTooltipIcon"] button {{
+  background: transparent !important;
+  color: {C["muted"]} !important;
+}}
+[data-testid="stTooltipIcon"] svg {{
+  fill: {C["muted"]} !important;
+  stroke: {C["muted"]} !important;
+  background: transparent !important;
 }}
 
 /* Alerts */
