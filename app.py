@@ -135,8 +135,12 @@ st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-:root {{
+:root,
+[data-testid="stAppViewContainer"] {{
   color-scheme: {"dark" if dark else "light"};
+  --background-color: {C["bg"]} !important;
+  --secondary-background-color: {C["input"]} !important;
+  --text-color: {C["text"]} !important;
   --app-bg: {C["bg"]};
   --sidebar-bg: {C["sidebar"]};
   --surface: {C["surface"]};
